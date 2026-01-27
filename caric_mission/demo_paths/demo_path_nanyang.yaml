@@ -1,0 +1,15 @@
+#configuration file for waypoints.
+coordinate_type:              'enu'
+path_mode:                    'polynomial'
+intermediate_poses:           true
+intermediate_pose_separation: 0.5
+reference_speed:              5.0
+reference_acceleration:       2.0
+takeoff_height:               1.0
+landing_height:               0.0
+heading_mode:                 'manual'
+
+easting:  [ 2.5,  6.0,   6.0, -1.0, -1.0, 2.5]
+northing: [ -1.0, -1.0,  6.0,  6.0, -1.0, -1.0]
+height:   [ 1.0,  1.0,   1.0,  1.0, 1.0, 1.0]
+heading:  [ 90, 180,  270, 360, 90, 90]
