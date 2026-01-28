@@ -24,7 +24,7 @@ dark_yellow = "#CCAA00"
 dark_orange = "#CC5C00"
 
 # --- Save to CSV ---
-file_path = os.path.expanduser("/home/uwbsim_ws/src/caric_mission/logs/hangar/sim_values.csv")
+file_path = os.path.expanduser("/home/uwbsim_ws/src/caric_mission/data/hangar/sim_values.csv")
 header = "Dist,powerDiff,Label\n"
 # LOS mapping
 LOS_MAP = {
