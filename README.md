@@ -46,7 +46,6 @@ sudo apt-get install python3-wstool python3-catkin-tools python3-empy \
                      ros-$ROS_DISTRO-mavros-msgs \
                      ros-$ROS_DISTRO-rviz-visual-tools \
                      ros-$ROS_DISTRO-gazebo-plugins \
-                     ros-$ROS_DISTRO-gtsam \
                      python-is-python3
 ```
 
@@ -54,7 +53,6 @@ Install Gazebo-related packages:
 
 ```bash
 sudo apt-get install ros-noetic-gazebo*
-sudo apt-get install ros-noetic-octomap-rviz-plugins
 ```
 
 ---
@@ -73,7 +71,7 @@ cd ~/uwbsim_ws
 Clone the repository into the workspace:
 
 ```bash
-git clone https://github.com/Songlin168/uwbsim
+git clone https://github.com/Songlin168/uwbsim src
 ```
 
 This repository contains **six ROS packages**:
