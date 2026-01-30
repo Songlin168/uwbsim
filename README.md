@@ -122,6 +122,43 @@ bash launch_demo_paths.sh
 
 This will start the multi-robot simulation with predefined trajectories and simulated UWB sensor.
 
+## Docker Image
+
+To facilitate easy reproduction of the simulation environment and experiments, we provide a pre-built Docker image.
+
+### Pull the Docker Image
+
+```bash
+docker pull m451864293/uwbsim:v1.0
+```
+
+### GUI Support (X11)
+
+To enable GUI-based visualization (e.g., RViz, Gazebo), please ensure that your host system is running **Ubuntu with the Xorg display server** (Wayland is not supported).
+
+Open a terminal on the host machine and allow local Docker containers to access the X server:
+
+```bash
+xhost +local:docker
+```
+
+
+### Run the Container
+
+Open a terminal on the host machine and run:
+
+```bash
+docker run -it \
+  --gpus all \
+  -e NVIDIA_VISIBLE_DEVICES=all \
+  -e NVIDIA_DRIVER_CAPABILITIES=all \
+  -e DISPLAY=$DISPLAY \
+  -v /tmp/.X11-unix:/tmp/.X11-unix \
+  --name uwb_sim_v1.0 \
+  docker.io/m451864293/uwbsim:v1.0
+```
+
+
 This video shows a preview of the demo:
 
 [![Demo Video](https://img.youtube.com/vi/_gSlo4HYmmQ/0.jpg)](https://www.youtube.com/watch?v=_gSlo4HYmmQ)
