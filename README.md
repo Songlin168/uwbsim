@@ -2,7 +2,7 @@
 
 This repository provides a **multi-robot simulation platform with a UWB plugin**, along with **experiment data and downstream analysis scripts** used in the corresponding paper:
 
-**Songlin Ma, Thien-Minh Nguyen, Dean Connor, Cuebong Wong, Allahyar Montazeri** 'Development and  Experimental Analysis of Ultra-Wideband Observation Model for Safety Critical Robotic Applications'  *Mechatronics*, 2026.
+**Songlin Ma, Thien-Minh Nguyen, Dean Connor, Cuebong Wong, Allahyar Montazeri** 'Development and  Experimental Analysis of Ultra-Wideband Observation Model for Safety Critical Robotic Applications'  *Robotics and Autonomous Systems*, 2026.
 
 If you use this package for your scientific activities, a citation is appreciated.
 
