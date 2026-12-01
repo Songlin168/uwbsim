@@ -1,3 +1,7 @@
+# Authors: Songlin Ma, Thien-Minh Nguyen, Dean Connor, Cuebong Wong, Allahyar Montazeri
+# Emails:	{s.ma7, a.montazeri}@lancaster.ac.uk
+# School of Engineering, Lancaster University
+
 #!/usr/bin/env python3
 import rospy
 import matplotlib.pyplot as plt
@@ -11,13 +15,13 @@ import os
 latest_range_value = None
 latest_los_status = None
 latest_gt_distance = None
-latest_rss_value = None
+latest_rssd_value = None
 
 time_data_range = []
-time_data_rss = []
+time_data_rssd = []
 range_data = []
 gt_data = []
-rss_data = []
+rssd_data = []
 
 # Override color with dark yellow
 dark_yellow = "#CCAA00"
@@ -42,17 +46,17 @@ def is_valid_quaternion(q):
     return norm > 0.1
 
 def callback(msg):
-    global latest_range_value, latest_los_status, latest_gt_distance, latest_rss_value
+    global latest_range_value, latest_los_status, latest_gt_distance, latest_rssd_value
     if len(msg.range) >= 3:
         latest_range_value = msg.range[2]
     if len(msg.loscheck) >= 3:
         latest_los_status = msg.loscheck[2]
-    if len(msg.rss) >= 3:
-        latest_rss_value = msg.rss[2]
+    if len(msg.rssd) >= 3:
+        latest_rssd_value = msg.rssd[2]
 
 
     # Map your values to the columns (others are placeholders)
-    row = f"{latest_range_value},{latest_rss_value},{latest_los_status}\n"
+    row = f"{latest_range_value},{latest_rssd_value},{latest_los_status}\n"
 
     # If file doesn't exist, write header first
     if not os.path.isfile(file_path):
@@ -85,7 +89,7 @@ def callback(msg):
         latest_gt_distance = math.sqrt(dx**2 + dy**2 + dz**2)
 
 def animate(i):
-    global latest_range_value, latest_los_status, latest_gt_distance, latest_rss_value
+    global latest_range_value, latest_los_status, latest_gt_distance, latest_rssd_value
 
     # --- Top subplot: Distance ---
     if latest_range_value is not None and latest_gt_distance is not None:
@@ -115,17 +119,17 @@ def animate(i):
                        bbox=dict(facecolor='white', alpha=0.6, edgecolor=color))
 
     # --- Bottom subplot: RSS ---
-    if latest_rss_value is not None:
+    if latest_rssd_value is not None:
         current_time = rospy.get_time()
-        time_data_rss.append(current_time)
-        rss_data.append(latest_rss_value)
+        time_data_rssd.append(current_time)
+        rssd_data.append(latest_rssd_value)
 
-        if len(time_data_rss) > 50:
-            time_data_rss.pop(0)
-            rss_data.pop(0)
+        if len(time_data_rssd) > 50:
+            time_data_rssd.pop(0)
+            rssd_data.pop(0)
 
         ax[1].clear()
-        ax[1].plot(time_data_rss, rss_data, marker='o', color='red', label='RSS Difference')
+        ax[1].plot(time_data_rssd, rssd_data, marker='o', color='red', label='RSS Difference')
         ax[1].set_title("The Difference of UWB Received Signal Strength (rx-fp)")
         ax[1].set_xlabel("Time (s)")   # only bottom has x-label
         ax[1].set_ylabel("Received Signal Strength (dBm)")
@@ -140,9 +144,9 @@ def animate(i):
                        bbox=dict(facecolor='white', alpha=0.6, edgecolor=color))
 
     # --- Sync X-axis (scrolling window of last 50 points) ---
-    if time_data_range or time_data_rss:
-        t_min = min(time_data_range[-50:] + time_data_rss[-50:])
-        t_max = max(time_data_range[-50:] + time_data_rss[-50:])
+    if time_data_range or time_data_rssd:
+        t_min = min(time_data_range[-50:] + time_data_rssd[-50:])
+        t_max = max(time_data_range[-50:] + time_data_rssd[-50:])
         ax[0].set_xlim(t_min, t_max)
         ax[1].set_xlim(t_min, t_max)
 

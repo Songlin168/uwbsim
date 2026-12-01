@@ -391,8 +391,8 @@ namespace gazebo
         std::mt19937 gen(rd()); // Mersenne Twister RNG
 
         // Line-of-Sight model parameters
-        double b_los = -0.19; //assign the los bias of nooploop UWB measurement
-        double stddev_los = 0.02; //assign the los standard diviation of nooploop UWB measurement
+        double b_los = -0.18; //assign the los bias of nooploop UWB measurement
+        double stddev_los = 0.06; //assign the los standard diviation of nooploop UWB measurement
         std::normal_distribution<> noise_los(mean, stddev_los);
         double n_los = noise_los(gen);
         double s_los = 6; //assign the los RSS difference of nooploop UWB 
@@ -401,18 +401,18 @@ namespace gazebo
         double n_s_los = noise_s_los(gen);
 
         // Soft Non-Line-of-Sight model parameters 
-        double b_snlos = b_los + 0.03; //assign the snlos bias of UWB measurement with different materials
-        double stddev_snlos = 0.02; //assign the snlos standard diviation of nooploop UWB measurement
+        double b_snlos = b_los + 0.02; //assign the snlos bias of UWB measurement with different materials
+        double stddev_snlos = 0.05; //assign the snlos standard diviation of nooploop UWB measurement
         std::normal_distribution<> noise_snlos(mean, stddev_snlos);
         double n_snlos = noise_snlos(gen);
         double s_snlos = 6; //assign the snlos RSS difference of nooploop UWB 
-        double stddev_s_snlos = 0.5; //assign the snlos standard diviation of nooploop UWB RSS difference
+        double stddev_s_snlos = 0.6; //assign the snlos standard diviation of nooploop UWB RSS difference
         std::normal_distribution<> noise_s_snlos(mean, stddev_s_snlos);
         double n_s_snlos = noise_s_snlos(gen); 
 
         // Hard-Non-Line-of-Sight model parameters
         double c_ref = 3; //assign the cofficient of reflection of UWB measurement
-        double stddev_ref = 1; //assign the reflection standard diviation of nooploop UWB measurement
+        double stddev_ref = 1.07; //assign the reflection standard diviation of nooploop UWB measurement
         std::normal_distribution<> noise_ref(mean, stddev_ref);
         double n_ref = noise_ref(gen); 
         double s_ref = 10; //assign the reflection RSS difference of nooploop UWB 
@@ -420,14 +420,14 @@ namespace gazebo
         std::normal_distribution<> noise_s_ref(mean, stddev_s_ref);
         double n_s_ref = noise_s_ref(gen); 
 
-        double stddev_dif = 0.125; //assign the diffraction standard diviation of nooploop UWB measurement
+        double stddev_dif = 0.18; //assign the diffraction standard diviation of nooploop UWB measurement
         std::normal_distribution<> noise_dif(mean, stddev_dif);
         double n_dif = noise_dif(gen);
         double s_dif = 10; //assign the snlos RSS difference of nooploop UWB 
         double stddev_s_dif = 0.5; //assign the snlos standard diviation of nooploop UWB RSS difference
         std::normal_distribution<> noise_s_dif(mean, stddev_s_dif);
         double n_s_dif = noise_s_dif(gen);  
-        double thres_dif = 0.76; //assign the threshold for the selection of diffraction and reflection model
+        double thres_dif = 0.52; //assign the threshold for the selection of diffraction and reflection model
         double rtDist;      // Raytracing distance
         string entity_name; // Name of intersected object
         // Update the ray casting every 0.1s
@@ -437,7 +437,7 @@ namespace gazebo
 
             Eigen::MatrixXd distMat = -1 * Eigen::MatrixXd::Ones(Nnodes_, Nnodes_);
             vector<vector<int>> los_check(Nnodes_, vector<int>(Nnodes_, 0));
-            Eigen::MatrixXd RSS = -1 * Eigen::MatrixXd::Ones(Nnodes_, Nnodes_);
+            Eigen::MatrixXd RSSD = -1 * Eigen::MatrixXd::Ones(Nnodes_, Nnodes_);
 
             for (int i = 0; i < Nnodes_; i++)
             {
@@ -472,16 +472,16 @@ namespace gazebo
                     if (los_check[i][j]==1) //LOS
                     {
                         distMat(i, j) = (pi - pj).norm()+b_los+n_los; // LOS Model
-                        RSS(i,j) = s_los + n_s_los;
-                        RSS(j,i) = RSS(i,j);
+                        RSSD(i,j) = s_los + n_s_los;
+                        RSSD(j,i) = RSSD(i,j);
                         distMat(j, i) = distMat(i, j);
                         //std::cout << "Measurement - Ground truth: " << b_los+n_los << std::endl;
                     }
                     if (los_check[i][j]==2) //SNLOS
                     {
                         distMat(i, j) = (pi - pj).norm()+b_snlos+n_snlos; //SNLOS Model
-                        RSS(i,j) = s_snlos + n_s_snlos;
-                        RSS(j,i) = RSS(i,j);
+                        RSSD(i,j) = s_snlos + n_s_snlos;
+                        RSSD(j,i) = RSSD(i,j);
                         distMat(j, i) = distMat(i, j);
                         //std::cout << "Measurement - Ground truth: " << b_los+b_snlos+n_snlos << std::endl;
                     }
@@ -522,14 +522,14 @@ namespace gazebo
                                 std::cout << "Using diffraction point: " << selected_dif << std::endl;
                                 double dist_dif = (start_point - selected_dif).Length() + (end_point - selected_dif).Length();
                                 distMat(i, j) = dist_dif + b_los + n_dif;
-                                RSS(i,j) = s_dif + n_s_dif;
+                                RSSD(i,j) = s_dif + n_s_dif;
 
                             }
                             else
                             {
                                 // Fallback: reflection model                               
                                 distMat(i, j) = c_ref * (start_point - end_point).Length() + b_los + n_ref;
-                                RSS(i,j) = s_ref + n_s_ref;
+                                RSSD(i,j) = s_ref + n_s_ref;
                                 los_check[i][j] = 4.0;
                             }
                         }
@@ -537,10 +537,10 @@ namespace gazebo
                         {
                             // Wall midpoints failed, use reflection
                             distMat(i, j) = c_ref * (start_point - end_point).Length() + b_los + n_ref;
-                            RSS(i,j) = s_ref + n_s_ref;
+                            RSSD(i,j) = s_ref + n_s_ref;
                         }
                         distMat(j, i) = distMat(i, j); // symmetric
-                        RSS(j,i) = RSS(i,j);
+                        RSSD(j,i) = RSSD(i,j);
                     }
                 }
 
@@ -563,15 +563,15 @@ namespace gazebo
 
             topo_msg.range.clear();
             topo_msg.loscheck.clear();
-            topo_msg.rss.clear();
+            topo_msg.rssd.clear();
 
             for (int i = 0; i < Nnodes_; i++)
                 for (int j = i + 1; j < Nnodes_; j++)
                 {
                     topo_msg.range.push_back(distMat(i, j));
                     topo_msg.loscheck.push_back(los_check[i][j]);
-                    topo_msg.rss.push_back(RSS(i,j));
-                    //Publish UWB RSS and working condition (1:LOS, 2:S-NLOS, 3:H-NLOS)
+                    topo_msg.rssd.push_back(RSSD(i,j));
+                    //Publish UWB RSS Difference and working condition (1:LOS, 2:S-NLOS, 3:H-NLOS)
                 }
 
             ppcom_nodes_[ppcom_slf_idx_].topo_pub.publish(topo_msg);

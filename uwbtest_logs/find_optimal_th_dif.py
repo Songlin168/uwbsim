@@ -10,15 +10,15 @@ import rosbag
 import re
 import os
 
+np.random.seed(25)
+
 script_dir = os.path.dirname(os.path.abspath(__file__))
 # Rosbags (MULTIPLE)
 bag_paths = [
-    os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A05X_S_2025-06-18-13-42-41.bag'),
-    # os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A10X_S_2025-06-18-13-51-45.bag'),
-    # os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A15X_S_2025-06-17-15-48-24.bag'),
-    os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A05X_I_LOS0Y_2025-06-18-13-44-42.bag'),
-    # os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A10X_I_LOS0Y_2025-06-18-13-56-17.bag'),
-    # os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A15X_I_LOS0Y_2025-06-18-12-39-40.bag'),
+
+     os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A10X_S_2025-06-18-13-51-45.bag'),
+     os.path.join(script_dir, 'rosbags', 'nooploop', 'nooploop_HNLOS_A10X_I_LOS0Y_2025-06-18-13-56-17.bag'),
+
 ]
 
 pattern = r'nooploop_(HNLOS|LOS|SNLOS)_([ASWPN])(\d+)X_([A-Z]+|-)'
@@ -88,10 +88,10 @@ def Dist_hnlos(p_a, p_t, p_dif, threshold,
 
 
 # Parameters
-bias_los = -0.19
-sigma_los = 0.02
-sigma_dif = 0.125
-sigma_ref = 1.0
+bias_los = -0.18
+sigma_los = 0.06
+sigma_dif = 0.18
+sigma_ref = 1.07
 c_ref = 3
 
 Th_candidates = np.arange(0.0, 1.75/2 + 0.001, 0.01)
@@ -265,7 +265,6 @@ for bag_path in bag_paths:
     plt.plot(Th_candidates, rmse_bag, label=f'Bag {cond_number}X_{mode}')
 
 plt.axvline(best_Th, color='k', linestyle='--', label=f'Global best_Th={best_Th:.2f} m')
-plt.axvline(0.76, color='k', linestyle='-', label=f'Th=0.76 m in Plugin')
 plt.xlabel('Diffraction threshold Th [m]')
 plt.ylabel('RMSE [m]')
 plt.title('RMSE vs Th for each rosbag')

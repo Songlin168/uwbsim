@@ -2,7 +2,7 @@
 
 This repository provides a **multi-robot simulation platform with a UWB plugin**, along with **experiment data and downstream analysis scripts** used in the corresponding paper:
 
-**Songlin Ma, Thien-Minh Nguyen, Dean Connor, Cuebong Wong, Allahyar Montazeri** 'Development and  Experimental Analysis of Ultra-Wideband Observation Model for Safety Critical Robotic Applications'  *Robotics and Autonomous Systems*, 2026.
+**Songlin Ma, Thien-Minh Nguyen, Dean Connor, Cuebong Wong, Allahyar Montazeri** 'Relative Distance Estimation by Developing Ultra-Wideband Sensing Observation Model for Multi-Robot Systems'  *Robotics and Autonomous Systems*, 2026.
 
 If you use this package for your scientific activities, a citation is appreciated.
 
@@ -74,7 +74,7 @@ Clone the repository into the workspace:
 git clone https://github.com/Songlin168/uwbsim src
 ```
 
-This repository contains **six ROS packages**:
+This repository contains **six main directories**:
 
 - **`caric_mission`**  
   Multi-robot simulation evironment (developed from CARIC simulation platform [https://ntu-aris.github.io/caric](https://ntu-aris.github.io/caric))
@@ -92,7 +92,7 @@ This repository contains **six ROS packages**:
   Generates trajectories from fixed setpoints  
 
 - **`uwbtest_logs`**  
-  Rosbags, experiment data, analysis scripts, and downstream tests used in the paper
+  ROS bags, experimental data, calibration and evaluation scripts, and an illustrative classification example. See uwbtest_logs/ReadMe.md.
 
 ---
 
@@ -129,7 +129,7 @@ To facilitate easy reproduction of the simulation environment and experiments, w
 ### Pull the Docker Image
 
 ```bash
-docker pull m451864293/uwbsim:v1.0
+docker pull m451864293/uwbsim:v2.1
 ```
 
 ### GUI Support (X11)
@@ -154,8 +154,8 @@ docker run -it \
   -e NVIDIA_DRIVER_CAPABILITIES=all \
   -e DISPLAY=$DISPLAY \
   -v /tmp/.X11-unix:/tmp/.X11-unix \
-  --name uwb_sim_v1.0 \
-  docker.io/m451864293/uwbsim:v1.0
+  --name uwb_sim_v2.1 \
+  docker.io/m451864293/uwbsim:v2.1
 ```
 
 
