@@ -19,6 +19,6 @@ This UWBTEST_LOGS package includes data and code for UWB LOS/SNLOS/HNLOS analysi
 - snlos_mean_stddev.ipynb: Estimates SNLOS bias and noise statistics.
 - lambda_vs_RMSE.py: Reflection-gain grid search using HNLOS_A05X_S and HNLOS_A10X_S.
 - find_optimal_th_dif.py: Diffraction-threshold grid search using HNLOS_A10X_S and HNLOS_A10X_I_LOS0Y.
-- ranging_table_validation.ipynb: Fits LOS/SNLOS ranging parameters and evaluates the five propagation scenarios.
-- ranging_baseline_comparison.ipynb: Estimates HNLOS ranging noise parameters and compares the proposed models with fixed-bias Gaussian and lookup-table baselines.
+- ranging_table_validation.ipynb: Fits LOS/SNLOS ranging parameters and evaluates the five propagation scenarios, generating the results presented in Table 5 and Figure 13.
+- ranging_baseline_comparison.ipynb: Estimates HNLOS ranging noise parameters and compares the proposed models with fixed-bias Gaussian and lookup-table baselines, generating the results presented in Table 6 and Figure 14.
 - rss_difference_calibration.ipynb: Calculates RSS-difference means and sample standard deviations from calibration data.
